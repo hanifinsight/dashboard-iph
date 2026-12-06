@@ -110,6 +110,77 @@
     td.iph-stabil span {
       font-weight: 700;
     }   
+
+    /* Freeze header dan kolom agar tabel lebar tetap mudah dibaca */
+    .table-scroll {
+      position: relative;
+      max-width: 100%;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+
+    .table-dashboard {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .table-dashboard thead th {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: #f8f9fa;
+      box-shadow: 0 1px 0 #dee2e6;
+    }
+
+    .table-dashboard .sticky-col-1,
+    .table-dashboard .sticky-col-2,
+    .table-dashboard .sticky-col-3 {
+      position: sticky;
+      background: #fff;
+      background-clip: padding-box;
+    }
+
+    .table-dashboard tbody .sticky-col-1,
+    .table-dashboard tbody .sticky-col-2,
+    .table-dashboard tbody .sticky-col-3 {
+      z-index: 2;
+    }
+
+    .table-dashboard thead .sticky-col-1,
+    .table-dashboard thead .sticky-col-2,
+    .table-dashboard thead .sticky-col-3 {
+      z-index: 6;
+      background: #f8f9fa;
+    }
+
+    .table-harian .sticky-col-1 { left: 0; min-width: 48px; width: 48px; }
+    .table-harian .sticky-col-2 { left: 48px; min-width: 190px; }
+    .table-harian .sticky-col-3 {
+      left: 238px;
+      min-width: 150px;
+      box-shadow: 3px 0 5px rgba(0,0,0,.08);
+    }
+
+    .table-ringkas .sticky-col-1 {
+      left: 0;
+      min-width: 190px;
+      box-shadow: 3px 0 5px rgba(0,0,0,.08);
+    }
+
+    .table-dashboard tbody tr:nth-child(even) .sticky-col-1,
+    .table-dashboard tbody tr:nth-child(even) .sticky-col-2,
+    .table-dashboard tbody tr:nth-child(even) .sticky-col-3 {
+      background: #f8f9fa;
+    }
+
+    @media (max-width: 576px) {
+      .table-harian .sticky-col-2 { min-width: 155px; }
+      .table-harian .sticky-col-3 { left: 203px; min-width: 125px; }
+      .table-harian .sticky-col-1 { min-width: 48px; width: 48px; }
+      .table-ringkas .sticky-col-1 { min-width: 155px; }
+      .table-dashboard th, .table-dashboard td { padding: 6px 7px; }
+    }
+
   </style>
 </head>
 
