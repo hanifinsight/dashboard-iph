@@ -154,7 +154,7 @@
     }
 
     .table-harian .sticky-col-1 { left: 0; min-width: 48px; width: 48px; }
-    .table-harian .sticky-col-2 { left: 48px; min-width: 190px; }
+    .table-harian .sticky-col-2 { left: 48px; width: 190px; min-width: 190px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
     .table-harian .sticky-col-3 {
       left: 238px;
       min-width: 150px;
@@ -174,7 +174,7 @@
     }
 
     @media (max-width: 576px) {
-      .table-harian .sticky-col-2 { min-width: 155px; }
+      .table-harian .sticky-col-2 { width: 155px; min-width: 155px; max-width: 155px; }
       .table-harian .sticky-col-3 { left: 203px; min-width: 125px; }
       .table-harian .sticky-col-1 { min-width: 48px; width: 48px; }
       .table-ringkas .sticky-col-1 { min-width: 155px; }
