@@ -277,7 +277,7 @@ function renderHargaHarian(data) {
   });
 
   let html = `<table class="table table-bordered table-sm table-dashboard">
-    <thead><tr><th>No</th><th>Komoditas</th><th>Pasar</th>`;
+    <thead><tr><th class="sticky-col-1">No</th><th class="sticky-col-2">Komoditas</th><th class="sticky-col-3">Pasar</th>`;
   tanggalList.forEach(t => (html += `<th>${t}</th>`));
   html += `</tr></thead><tbody>`;
 
