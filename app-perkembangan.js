@@ -283,7 +283,7 @@ function renderHargaHarian(data) {
 
   let no = 1;
   Object.values(grup).forEach(r => {
-    html += `<tr><td>${no++}</td><td>${r.komoditas}</td><td>${r.pasar}</td>`;
+    html += `<tr><td class="sticky-col-1">${no++}</td><td class="sticky-col-2">${r.komoditas}</td><td class="sticky-col-3">${r.pasar}</td>`;
     tanggalList.forEach(t => {
       html += `<td class="text-end">${r.harga[t] ? formatRupiah(r.harga[t]) : "-"}</td>`;
     });
@@ -355,12 +355,12 @@ function renderIphMingguan(data) {
   const el = document.getElementById("iphMingguan");
   const { mingguList, komoditasList, hasil } = hitungMingguanKumulatif(data);
 
-  let html = `<table class="table table-bordered table-sm"><thead><tr><th>Komoditas</th>`;
+  let html = `<table class="table table-bordered table-sm table-dashboard table-ringkas"><thead><tr><th class="sticky-col-1">Komoditas</th>`;
   mingguList.forEach(m => (html += `<th>M${m}</th>`));
   html += `</tr></thead><tbody>`;
 
   komoditasList.forEach(k => {
-    html += `<tr><td>${k}</td>`;
+    html += `<tr><td class="sticky-col-1">${k}</td>`;
     mingguList.forEach(m => {
       const v = hasil[m][k];
       html += `<td class="text-end">${v ? formatRupiah(v) : "-"}</td>`;
