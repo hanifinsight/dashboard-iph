@@ -97,7 +97,7 @@ async function previewBps() {
     const result = await res.json();
     if (!res.ok) throw new Error(result.error || "Ekstraksi gagal ("+res.status+")");
     const rows = result.candidates || [];
-    el("bpsPreviewBody").innerHTML = rows.map(r=>`<tr><td>${r.label}</td><td>${r.value == null ? "Tidak terdeteksi" : Number(r.value).toFixed(2)+"%"}</td><td>${r.method}</td></tr>`).join("");
+    el("bpsPreviewBody").innerHTML = rows.map(r=>`<tr><td>${r.wilayah} – ${r.label}</td><td>${r.value == null ? "Tidak terdeteksi" : Number(r.value).toFixed(2)+(r.unit === "%" ? "%" : "")}</td><td>${r.method}</td></tr>`).join("");
     el("bpsPreview").classList.remove("d-none");
     status.textContent = "Sumber: " + result.source_title + " | " + result.release_date + ". Periksa hasil sebelum digunakan.";
   } catch (e) { status.textContent = e.message; }
@@ -106,6 +106,8 @@ async function previewBps() {
 document.addEventListener("DOMContentLoaded", async () => {
   try { await loadTahun(); } catch(e) { console.error(e); el("filterTahun").innerHTML='<option>Gagal memuat data</option>'; }
   el("filterTahun").addEventListener("change",e=>loadData(e.target.value).catch(console.error));
+  el("bpsUrl").value = "https://jateng.bps.go.id/id/pressrelease/2026/12/01/170395/inflasi-year-on-year--y-on-y--provinsi-jawa-tengah-pada-november-2026-sebesar-2-68-persen-.html";
+  el("bpsPeriode").value = "2026-11";
   el("btnEkstrakBps").addEventListener("click",previewBps);
   document.getElementById("toggleGrafik").addEventListener("click",e=>{
     const btn=e.target.closest("button[data-jenis]"); if(!btn) return;
