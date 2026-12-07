@@ -38,7 +38,7 @@ async function loadData(tahun) {
   const res = await fetch(url, {headers});
   if (!res.ok) throw new Error("Gagal memuat data inflasi (" + res.status + ")");
   cachedData = await res.json();
-  renderRingkasan(); renderTable("nasional"); renderTable("provinsi"); renderTable("kota"); renderChart();
+  renderRingkasan(); renderTable("nasional"); renderTable("provinsi"); renderTable("kota"); renderChart(); renderPerbandingan(); renderLaporan();
 }
 
 function latest(level) {
@@ -81,7 +81,27 @@ function renderChart() {
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},scales:{y:{ticks:{callback:v=>v+"%"}}}}
   });
 }
-async function previewBps() {
+
+function renderPerbandingan() {
+  const tbody = el("tbodyPerbandingan");
+  if (!tbody) return;
+  const groups = [["Nasional","nasional"],["Jawa Tengah","provinsi"],["Kota Tegal","kota"]];
+  tbody.innerHTML = groups.map(([name,level]) => {
+    const row = latest(level);
+    if (!row) return `<tr><td>${name}</td><td colspan="4" class="text-muted">Data belum tersedia</td></tr>`;
+    return `<tr><td class="fw-semibold">${name}</td><td>${monthName(row.periode)} ${yearOf(row.periode)}</td><td>${num(row.inflasi_mtm)}%</td><td>${num(row.inflasi_ytd)}%</td><td>${num(row.inflasi_yoy)}%</td></tr>`;
+  }).join("");
+}
+function renderLaporan() {
+  const target = el("laporanRingkas");
+  if (!target) return;
+  const latestRows = [["Nasional",latest("nasional")],["Jawa Tengah",latest("provinsi")],["Kota Tegal",latest("kota")]];
+  const lines = latestRows.map(([name,row]) => row
+    ? `<li><strong>${name}</strong>: periode ${monthName(row.periode)} ${yearOf(row.periode)}; MtM ${num(row.inflasi_mtm)}%; YTD ${num(row.inflasi_ytd)}%; YoY ${num(row.inflasi_yoy)}%.</li>`
+    : `<li><strong>${name}</strong>: data belum tersedia.</li>`);
+  target.innerHTML = `<p class="mb-2">Ringkasan indikator inflasi terbaru berdasarkan data yang tersedia di database:</p><ul class="mb-2">${lines.join("")}</ul><p class="text-muted mb-0">Catatan: ringkasan ini bersifat deskriptif dan tidak menyimpulkan penyebab inflasi. Pastikan periode dan status verifikasi data diperiksa sebelum digunakan sebagai bahan resmi.</p>`;
+}
+\nasync function previewBps() {
   const url = el("bpsUrl").value.trim();
   const period = el("bpsPeriode").value;
   const status = el("bpsStatus");
@@ -109,6 +129,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   el("bpsUrl").value = "https://jateng.bps.go.id/id/pressrelease/2026/12/01/170395/inflasi-year-on-year--y-on-y--provinsi-jawa-tengah-pada-november-2026-sebesar-2-68-persen-.html";
   el("bpsPeriode").value = "2026-11";
   el("btnEkstrakBps").addEventListener("click",previewBps);
+  el("btnCetakLaporan").addEventListener("click",()=>window.print());
+  document.querySelectorAll(".inflasi-subnav a").forEach(link=>link.addEventListener("click",()=>{
+    document.querySelectorAll(".inflasi-subnav .nav-link").forEach(item=>item.classList.remove("active"));
+    link.classList.add("active");
+  }));
   document.getElementById("toggleGrafik").addEventListener("click",e=>{
     const btn=e.target.closest("button[data-jenis]"); if(!btn) return;
     document.querySelectorAll("#toggleGrafik button").forEach(b=>{b.classList.remove("btn-primary");b.classList.add("btn-outline-primary");});
