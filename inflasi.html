@@ -10,6 +10,16 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
   <style>
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    .inflasi-subnav { position:sticky; top:0; z-index:20; background:#f4f6fa; padding:8px 0; }
+    .inflasi-subnav .nav-link { white-space:nowrap; color:#536273; background:#fff; border:1px solid #e6ebf0; font-size:.82rem; }
+    .inflasi-subnav .nav-link.active { background:#e6eef5; color:#315b7d; border-color:#d6e3ee; }
+    .section-heading { color:#34495e; }
+    .soft-panel { background:#f8fafc; border:1px solid #e8edf2; border-radius:.65rem; }
+    .metric-label { color:#718096; font-size:.78rem; }
+    .metric-value { color:#334155; font-size:1.15rem; font-weight:650; }
+    @media print { nav, .inflasi-subnav, #sectionData, #sectionLaporan .no-print { display:none!important; } body { background:#fff; } .card { box-shadow:none!important; } }
+
     body { background:#f4f6fa; }
     .small-title { font-size:.85rem; color:#6c757d; }
     .inflasi-box { font-size:.85rem; line-height:1.5; }
@@ -81,7 +91,19 @@
     </div>
   </div>
 
-  <!-- EKSTRAKSI DATA BPS -->
+  <!-- NAVIGASI SUBMENU INFLASI -->
+  <div class="inflasi-subnav mb-4">
+    <div class="nav nav-pills flex-nowrap overflow-auto gap-2 py-1" aria-label="Menu analisis inflasi">
+      <a class="nav-link active" href="#sectionRingkasan"><i class="bi bi-grid me-1"></i>Ringkasan</a>
+      <a class="nav-link" href="#sectionTren"><i class="bi bi-graph-up me-1"></i>Analisis Tren</a>
+      <a class="nav-link" href="#sectionWilayah"><i class="bi bi-globe-asia-australia me-1"></i>Perbandingan Wilayah</a>
+      <a class="nav-link" href="#sectionKelompok"><i class="bi bi-pie-chart me-1"></i>Kelompok Pengeluaran</a>
+      <a class="nav-link" href="#sectionData"><i class="bi bi-database me-1"></i>Data & Ekstraksi</a>
+      <a class="nav-link" href="#sectionLaporan"><i class="bi bi-file-earmark-text me-1"></i>Laporan</a>
+    </div>
+  </div>
+
+  <section id="sectionData">\n  <!-- EKSTRAKSI DATA BPS -->
   <div class="card shadow-sm mb-4 border-info">
     <div class="card-body">
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
@@ -111,7 +133,7 @@
     </div>
   </div>
 
-  <!-- FILTER -->
+  </section>\n\n  <section id="sectionRingkasan">\n  <!-- FILTER -->
   <div class="row mb-3">
     <div class="col-md-3">
       <label class="form-label small text-muted">Tahun</label>
@@ -248,6 +270,10 @@
 </div>
 <!-- ================= END TABEL ================= -->
 
+  </section>
+
+  <section id="sectionTren" class="mt-4">
+  <div class="mb-3"><h6 class="fw-bold section-heading mb-1">Analisis Tren Inflasi</h6><div class="small-title">Amati perubahan inflasi dari waktu ke waktu berdasarkan data yang tersedia</div></div>
   <!-- GRAFIK -->
   <div class="card shadow-sm">
     <div class="card-body">
