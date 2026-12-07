@@ -3,7 +3,8 @@
 // =====================================================
 const SUPABASE_URL = "https://bxmfqxlhzqdcymttlmmg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_xhdkFhqQy7QsGDUdI_YK_w_GxabX1kn";
-const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
+const SUPABASE_ANON_JWT = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4bWZxeGxoenFkY3ltdHRsbW1nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDg4OTgsImV4cCI6MjExMjEyNDg5OH0.HVmWvm-dsPn0wu1HCHZ274LKHuioFxZXaAoRbTteoJk";
+const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_ANON_JWT}` };
 const BPS_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/bps-inflasi-preview`;
 
 let chartInflasi = null;
